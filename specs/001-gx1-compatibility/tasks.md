@@ -27,13 +27,13 @@
 - [x] T014 [US1] Реализовать публикацию через временный файл с проверкой до публикации и без замены существующего пути в internal/adapters/tslfile/publish.go (roadmap T004, FR-004, FR-007).
 - [x] T015 [US1] Добавить команду edit с флагами --source, --request, --out и --report в cmd/tonepilot/edit.go: контрольная сумма, замена, повторное чтение, проверка из T010, отчёт по схеме, публикация, пометка экспериментальной копии (roadmap T004, FR-001, FR-002, FR-004, FR-006, FR-007, FR-009).
 - [x] T016 [US1] Создать C из A и проверить A/C, A/A2 и A/B по шагу 4 quickstart.md. Записать результат уровня «реальная копия TSL» в docs/progress.md (roadmap T004, SC-001).
-- [ ] T017 [US1] Условная, пропускается при успешных T016 и T018. Если адрес параметра не подтвердился в A/B или Tone Studio не принимает копию, выдавать отчёт manual_only с ручной настройкой из internal/patch/manual.go, тест в internal/patch/manual_test.go. Отметить AC-001 как FAIL или BLOCKED и перейти к 002 (roadmap T004, FR-008).
+- [x] T017 [US1] Не потребовалась: T016 и T018 успешны, кода нет. Условная, пропускается при успешных T016 и T018. Если адрес параметра не подтвердился в A/B или Tone Studio не принимает копию, выдавать отчёт manual_only с ручной настройкой из internal/patch/manual.go, тест в internal/patch/manual_test.go. Отметить AC-001 как FAIL или BLOCKED и перейти к 002 (roadmap T004, FR-008).
 
 ## Phase 5: US3 · Обратный импорт
-- [ ] T018 [US3] Пользователь импортирует C и экспортирует D по шагу 5 quickstart.md. Проверить C/D командой diff --reexport. Записать AC-001 для уровня Tone Studio, для физического GX-1 указать NOT RUN с причиной (roadmap T005, FR-005, SC-003).
+- [x] T018 [US3] Пользователь импортирует C и экспортирует D по шагу 5 quickstart.md. Проверить C/D командой diff --reexport. Записать AC-001 для уровня Tone Studio, для физического GX-1 указать NOT RUN с причиной (roadmap T005, FR-005, SC-003).
 
 ## Phase 6: Завершение
-- [ ] T019 Проверить изменения по go-code-quality-review, выполнить go fix ./... с просмотром diff, затем task fmt, vet, test и test:race. Обновить docs/progress.md.
+- [x] T019 Проверить изменения по go-code-quality-review, выполнить go fix ./... с просмотром diff, затем task fmt, vet, test и test:race. Обновить docs/progress.md.
 
 ## Зависимости
 

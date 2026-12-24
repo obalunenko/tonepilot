@@ -20,7 +20,7 @@
    tonepilot diff --request .local/requests/edit.json --reexport --base .local/fixtures/A.tsl --candidate .local/fixtures/B.tsl --report .local/results/a-b.json
    ```
 
-5. В Tone Studio выбери Import → FILE и открой проверенный C.tsl в отдельной библиотечной копии. Сверь оба пресета, затем экспортируй .local/results/D.tsl и сравни его с C. Отличий вне списка служебных полей быть не должно.
+5. Скопируй проверенный C.tsl под именем, которое совпадает с названием Liveset: Tone Studio при импорте берёт название из имени файла. В LIBRARIAN нажми значок импорта и правый значок, файл. Появится отдельный Liveset. Сверь оба пресета в EDITOR, там выделенный в библиотеке пресет открывается через секунду-две. Затем экспортируй .local/results/D.tsl и сравни его с C. Отличий вне списка служебных полей быть не должно.
 
    ```bash
    tonepilot diff --reexport --base .local/results/C.tsl --candidate .local/results/D.tsl --report .local/results/c-d.json
