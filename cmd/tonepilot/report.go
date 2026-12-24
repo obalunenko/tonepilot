@@ -3,7 +3,6 @@ package main
 import (
 	"crypto/rand"
 	"encoding/json"
-	"errors"
 	"os"
 	"runtime"
 	"runtime/debug"
@@ -27,6 +26,7 @@ type report struct {
 	Source        reportSource       `json:"source"`
 	Result        reportResult       `json:"result"`
 	Tools         map[string]string  `json:"tools"`
+	Experimental  bool               `json:"experimental,omitempty"` // a copy exists, its import is not confirmed
 	Differences   []reportDifference `json:"differences"`
 	Reason        *reportReason      `json:"reason,omitempty"`
 }
@@ -67,6 +67,7 @@ func newReport(command string) report {
 
 func (r *report) reject(rejection patch.Rejection) {
 	r.Status = statusRejected
+	r.Experimental = false
 	r.Reason = &reportReason{Code: rejection.Code, Message: rejection.Message, Path: rejection.Path}
 }
 
@@ -85,21 +86,30 @@ func (r *report) addResult(result patch.Result) {
 	}
 }
 
-// write saves the report under a new path and never replaces a file.
-func (r report) write(path string) error {
+// reportFile is a new file reserved for one report.
+type reportFile struct {
+	*os.File
+}
+
+// createReport reserves path before any work starts and never replaces a file.
+func createReport(path string) (reportFile, error) {
+	f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+	return reportFile{f}, err
+}
+
+// save writes the report and replaces the previously saved one.
+func (f reportFile) save(r report) error {
 	data, err := json.MarshalIndent(r, "", "  ")
 	if err != nil {
 		return err
 	}
-	f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
-	if err != nil {
+	if err := f.Truncate(0); err != nil {
 		return err
 	}
-	_, err = f.Write(append(data, '\n'))
-	if err = errors.Join(err, f.Close()); err != nil {
-		return errors.Join(err, os.Remove(path))
+	if _, err := f.WriteAt(append(data, '\n'), 0); err != nil {
+		return err
 	}
-	return nil
+	return f.Sync()
 }
 
 func version() string {

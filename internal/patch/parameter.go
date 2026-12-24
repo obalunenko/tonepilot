@@ -7,8 +7,7 @@ type parameter struct {
 	min, max int
 }
 
-// parameters lists what a request may change. The catalog is separate from the
-// tool that writes the copy: the check must know the expected byte by itself.
+// parameters lists what a request may change.
 //
 // Locations and ranges come from ToneSmith Core 1.0.0. An export edited by hand
 // in Tone Studio has to confirm each of them, see research.md of feature 001.

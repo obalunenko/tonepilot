@@ -23,6 +23,7 @@ Usage:
 Commands:
 
 	diff	Compare two Livesets and refuse unexpected differences
+	edit	Create a copy of a Liveset with one changed parameter
 	help	Show this help
 `
 
@@ -40,6 +41,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	switch args[0] {
 	case "diff":
 		return diff(args[1:], stdout, stderr)
+	case "edit":
+		return edit(args[1:], stdout, stderr)
 	case "help", "-h", "--help":
 		fmt.Fprint(stdout, usage)
 		return exitOK

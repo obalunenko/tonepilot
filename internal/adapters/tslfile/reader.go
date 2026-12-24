@@ -19,7 +19,7 @@ const maxFileSize = 16 << 20
 
 // Read reads a Liveset file and checks its outer structure.
 func Read(path string) (patch.Liveset, error) {
-	data, err := readFile(path)
+	data, err := ReadFile(path)
 	if err != nil {
 		return patch.Liveset{}, err
 	}
@@ -28,14 +28,15 @@ func Read(path string) (patch.Liveset, error) {
 
 // Checksum returns the SHA-256 checksum of a Liveset file in lower-case hex.
 func Checksum(path string) (string, error) {
-	data, err := readFile(path)
+	data, err := ReadFile(path)
 	if err != nil {
 		return "", err
 	}
 	return checksum(data), nil
 }
 
-func readFile(path string) ([]byte, error) {
+// ReadFile returns the content of a Liveset file without decoding it.
+func ReadFile(path string) ([]byte, error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return nil, err

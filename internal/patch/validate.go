@@ -19,6 +19,8 @@ const (
 	OldValueMismatch       RejectionCode = "old_value_mismatch"
 	RequestedChangeMissing RejectionCode = "requested_change_missing"
 	UnexpectedDifference   RejectionCode = "unexpected_difference"
+	OutputExists           RejectionCode = "output_exists"
+	WriteFailed            RejectionCode = "write_failed"
 )
 
 // Rejection explains a refusal. It never holds values of unrelated fields.
@@ -56,7 +58,7 @@ func check(base, candidate Liveset, request *Request, volatile map[string]bool) 
 	var expected Difference
 	if request != nil {
 		var rejection *Rejection
-		if expected, rejection = request.expectedDifference(base); rejection != nil {
+		if expected, rejection = request.Change(base); rejection != nil {
 			result.Rejection = rejection
 			return result
 		}
@@ -90,9 +92,9 @@ func check(base, candidate Liveset, request *Request, volatile map[string]bool) 
 	return result
 }
 
-// expectedDifference returns the only difference that the request permits, or
-// the reason why the request does not apply to base.
-func (r Request) expectedDifference(base Liveset) (Difference, *Rejection) {
+// Change returns the only difference that the request permits, or the reason why
+// the request does not apply to base.
+func (r Request) Change(base Liveset) (Difference, *Rejection) {
 	if r.SourceSHA256 != base.SHA256 {
 		return Difference{}, &Rejection{Code: SourceMismatch, Message: "the request was made for another source file"}
 	}
