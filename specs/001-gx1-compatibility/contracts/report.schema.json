@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TonePilot report",
+  "description": "Outcome of tonepilot diff or tonepilot edit. A full report contains patch values and stays in .local/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "command", "status", "source", "result", "tools", "differences"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "command": { "enum": ["diff", "edit"] },
+    "status": { "enum": ["accepted", "rejected", "manual_only"] },
+    "source": {
+      "description": "Checksums of the source file before and after the run. A checksum is absent if the file could not be read.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sha256_before": { "$ref": "#/$defs/sha256" },
+        "sha256_after": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "result": {
+      "description": "Checksum of the candidate file. Absent if there is no readable candidate.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "tools": {
+      "description": "Versions by tool name.",
+      "type": "object",
+      "required": ["tonepilot"],
+      "additionalProperties": { "type": "string" }
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind"],
+        "properties": {
+          "path": { "description": "JSON Pointer, RFC 6901.", "type": "string" },
+          "kind": { "enum": ["changed", "type", "missing", "added", "reordered", "length"] },
+          "old": { "description": "Scalar value in the source, present for kind changed." },
+          "new": { "description": "Scalar value in the candidate, present for kind changed." },
+          "allowed_as": {
+            "description": "Why the difference is allowed. Absent for an unexpected difference.",
+            "enum": ["requested", "volatile"]
+          }
+        }
+      }
+    },
+    "reason": {
+      "description": "First cause of the refusal. It never contains values of unrelated fields.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_request",
+            "unreadable_source",
+            "unreadable_candidate",
+            "source_mismatch",
+            "source_changed",
+            "unknown_parameter",
+            "value_out_of_range",
+            "no_change_requested",
+            "patch_out_of_range",
+            "old_value_mismatch",
+            "requested_change_missing",
+            "unexpected_difference"
+          ]
+        },
+        "message": { "type": "string", "minLength": 1 },
+        "path": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  },
+  "if": { "properties": { "status": { "const": "accepted" } } },
+  "then": { "not": { "required": ["reason"] } },
+  "else": { "required": ["reason"] }
+}

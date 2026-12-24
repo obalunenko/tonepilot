@@ -9,8 +9,9 @@ import (
 )
 
 const (
-	exitOK    = 0
-	exitUsage = 2
+	exitOK      = 0
+	exitFailure = 1 // refusal or failed operation
+	exitUsage   = 2
 )
 
 const usage = `tonepilot compares local guitar recordings and safely edits copies of BOSS GX-1 Livesets.
@@ -21,6 +22,7 @@ Usage:
 
 Commands:
 
+	diff	Compare two Livesets and refuse unexpected differences
 	help	Show this help
 `
 
@@ -36,6 +38,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 
 	switch args[0] {
+	case "diff":
+		return diff(args[1:], stdout, stderr)
 	case "help", "-h", "--help":
 		fmt.Fprint(stdout, usage)
 		return exitOK

@@ -12,13 +12,13 @@
 ## Phase 2: Образцы и контракты
 - [ ] T004 Вручную: пользователь готовит A, A2 и B по шагам 1–3 quickstart.md в .local/fixtures/. Записать контрольные суммы и описание правки в docs/progress.md (roadmap T003, FR-002).
 - [ ] T005 Сравнить A/A2 и A/B. Описать в specs/001-gx1-compatibility/research.md наблюдаемую структуру и каждое изменчивое служебное поле с объяснением (roadmap T003, FR-004). Зависит от T004.
-- [ ] T006 Описать edit-request.schema.json и report.schema.json с примерами в specs/001-gx1-compatibility/contracts/ (roadmap T003, FR-002, FR-004). Зависит от T005.
-- [ ] T007 Создать синтетические two-patches.tsl и two-patches-edited.tsl в testdata/liveset/ с вымышленными названиями и значениями (roadmap T003, SC-002). Зависит от T005.
+- [x] T006 Описать edit-request.schema.json и report.schema.json с примерами в specs/001-gx1-compatibility/contracts/ (roadmap T003, FR-002, FR-004). Зависит от описания структуры в T005.
+- [x] T007 Создать синтетические two-patches.tsl и two-patches-edited.tsl в testdata/liveset/ с вымышленными названиями и значениями (roadmap T003, SC-002). Зависит от описания структуры в T005.
 
 ## Phase 3: US2 · Отказ при потере данных
-- [ ] T008 [US2] Написать негативные тесты в internal/patch/validate_test.go, internal/patch/volatile_test.go, internal/adapters/tslfile/reader_test.go и cmd/tonepilot/diff_test.go: потеря неизвестного поля, изменение соседа, перестановка пресетов и блоков, лишняя правка, поле вне списка служебных, повреждённый и пустой файл, неизвестная schema_version. Проверить ненулевой код завершения и отсутствие значений посторонних полей в причине отказа (roadmap T004, R1, FR-003, FR-004, FR-006, SC-002).
-- [ ] T009 [US2] Реализовать чтение без ToneSmith в internal/adapters/tslfile/reader.go (roadmap T004, FR-001, FR-003).
-- [ ] T010 [US2] Реализовать проверку в internal/patch/validate.go и список служебных полей из research.md в internal/patch/volatile.go. По умолчанию исключений нет (roadmap T004, FR-003, FR-004).
+- [x] T008 [US2] Написать негативные тесты в internal/patch/validate_test.go, internal/patch/volatile_test.go, internal/adapters/tslfile/reader_test.go и cmd/tonepilot/diff_test.go: потеря неизвестного поля, изменение соседа, перестановка пресетов и блоков, лишняя правка, поле вне списка служебных, повреждённый и пустой файл, неизвестная schema_version. Проверить ненулевой код завершения и отсутствие значений посторонних полей в причине отказа (roadmap T004, R1, FR-003, FR-004, FR-006, SC-002).
+- [x] T009 [US2] Реализовать чтение без ToneSmith в internal/adapters/tslfile/reader.go (roadmap T004, FR-001, FR-003).
+- [x] T010 [US2] Реализовать проверку в internal/patch/validate.go и список служебных полей из research.md в internal/patch/volatile.go. По умолчанию исключений нет (roadmap T004, FR-003, FR-004).
 - [ ] T011 [US2] Добавить команду diff с флагами --request и --reexport в cmd/tonepilot/diff.go. Сверить её вывод на A/A2 и A/B с research.md (roadmap T004, FR-006).
 
 ## Phase 4: US1 · Правка копии
@@ -38,6 +38,7 @@
 ## Зависимости
 
 - T003 не требует экспорта и устройства. T002 не требует экспорта, кроме проверки сохранности неизвестных полей: она завершается в T013 и T016.
-- T004 выполняет пользователь. T005–T018 ждут его результата, потому что структура .tsl описывается только по наблюдениям.
+- Структура .tsl описывается только по наблюдениям. Для T006–T010 и T012–T015 достаточно A и A2, они получены.
+- Образец B готовит пользователь. От B зависят завершение T004, сравнение A/B в T005, T011 и T016, а также подтверждение адреса параметра (FR-002).
 - Phase 4 начинается после T010. T018 требует успешного T016.
 - Проверки из T019 обязательны и перед каждым промежуточным коммитом Go-кода.

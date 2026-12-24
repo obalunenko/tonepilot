@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TonePilot edit request",
+  "description": "One parameter change in one patch of a GX-1 Liveset.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_sha256", "patch_index", "parameter", "type", "old", "new"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "source_sha256": {
+      "description": "SHA-256 of the source .tsl file. The request applies to this file only.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "patch_index": {
+      "description": "Zero-based position of the patch in the Liveset.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "parameter": {
+      "description": "Parameter name, for example amp.params.gain. Names missing from the TonePilot catalog are refused.",
+      "type": "string",
+      "minLength": 1
+    },
+    "type": { "const": "integer" },
+    "old": {
+      "description": "Value expected in the source. A mismatch is refused.",
+      "type": "integer"
+    },
+    "new": {
+      "description": "Requested value. It must differ from old and be within the range of the parameter.",
+      "type": "integer"
+    }
+  }
+}
