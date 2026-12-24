@@ -1,8 +1,23 @@
 # Проверка вручную
 
 1. Открой компьютерный BOSS Tone Studio для GX-1. Сохрани резервную копию и отдельный Liveset из двух пользовательских пресетов.
-2. Сохрани оригинал локально в .local/fixtures/A.tsl. Повтори экспорт в A2.tsl без правок.
-3. На дубликате измени один уже активный параметр первого пресета на один допустимый шаг. Запиши название и значения. Экспортируй B.tsl.
-4. После локальных T004–T006 создай C.tsl из копии A программно. Проверь отличия A/A2, A/B и A/C. При необъяснимых расхождениях останови импорт и сохрани отчёт.
-5. В Tone Studio выбери Import → FILE и открой проверенный C.tsl в отдельной библиотечной копии. Сверь оба пресета, затем экспортируй D.tsl для финального сравнения.
-6. Сохрани результат в docs/progress.md по шаблону из docs/acceptance.md. Перезапись физического GX-1 для T005 не нужна.
+2. Сохрани оригинал локально в .local/fixtures/A.tsl. Повтори экспорт в .local/fixtures/A2.tsl без правок.
+3. На дубликате измени один уже активный параметр первого пресета на один допустимый шаг. Запиши название и значения. Экспортируй .local/fixtures/B.tsl.
+4. После локальной T015 опиши правку в .local/requests/edit.json по contracts/edit-request.schema.json, создай C и проверь отличия. Ожидания для каждой пары указаны в plan.md, раздел «CLI». Все четыре команды должны завершиться без отказа. При необъяснимых расхождениях останови импорт и сохрани отчёт.
+
+   ```bash
+   tonepilot edit --source .local/fixtures/A.tsl --request .local/requests/edit.json --out .local/results/C.tsl --report .local/results/edit.json
+   tonepilot diff --request .local/requests/edit.json --base .local/fixtures/A.tsl --candidate .local/results/C.tsl --report .local/results/a-c.json
+   tonepilot diff --reexport --base .local/fixtures/A.tsl --candidate .local/fixtures/A2.tsl --report .local/results/a-a2.json
+   tonepilot diff --request .local/requests/edit.json --reexport --base .local/fixtures/A.tsl --candidate .local/fixtures/B.tsl --report .local/results/a-b.json
+   ```
+
+5. В Tone Studio выбери Import → FILE и открой проверенный C.tsl в отдельной библиотечной копии. Сверь оба пресета, затем экспортируй .local/results/D.tsl и сравни его с C. Отличий вне списка служебных полей быть не должно.
+
+   ```bash
+   tonepilot diff --reexport --base .local/results/C.tsl --candidate .local/results/D.tsl --report .local/results/c-d.json
+   ```
+
+6. Сохрани результат в docs/progress.md по шаблону из docs/acceptance.md. Для roadmap T005 (локальная T018) перезапись физического GX-1 не нужна, его статус — NOT RUN.
+
+Команды появятся после T011 и T015. Для повторного запуска выбирай новые имена файлов: занятый путь ведёт к отказу.
