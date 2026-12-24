@@ -7,7 +7,7 @@
 ## Phase 1: Setup
 - [x] T001 Сверить CLAUDE.md, .gitignore и spec.md с конституцией и рабочим деревом (roadmap T001).
 - [x] T002 Записать версии, лицензии и проверенные команды в specs/001-gx1-compatibility/research.md. Выбрать способ вызова ToneSmith по условиям plan.md (roadmap T002).
-- [ ] T003 [P] Создать go.mod и cmd/tonepilot/main.go со справкой. Проверить task fmt:check, vet, test и test:race (roadmap T002, FR-006).
+- [x] T003 [P] Создать go.mod и cmd/tonepilot/main.go со справкой. Проверить task fmt:check, vet, test и test:race (roadmap T002, FR-006).
 
 ## Phase 2: Образцы и контракты
 - [ ] T004 Вручную: пользователь готовит A, A2 и B по шагам 1–3 quickstart.md в .local/fixtures/. Записать контрольные суммы и описание правки в docs/progress.md (roadmap T003, FR-002).

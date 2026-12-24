@@ -52,6 +52,9 @@ runs/
 __pycache__/
 *.pyc
 
+# Local build output
+/tonepilot
+
 # Per-checkout tool state
 .specify/feature.json
 .claude/settings.local.json
