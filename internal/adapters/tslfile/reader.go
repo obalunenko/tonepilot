@@ -131,9 +131,12 @@ func decodeArray(dec *jsontext.Decoder) (patch.Value, error) {
 
 // checkStructure accepts only the outer structure seen in a real export.
 func checkStructure(root patch.Value) error {
-	for name, want := range map[string]string{"device": `"GX-1"`, "formatRev": `"0000"`} {
-		if v, ok := root.Member(name); !ok || v.Literal != want {
-			return fmt.Errorf("%s is not %s", name, want)
+	for _, want := range []struct{ name, literal string }{
+		{name: "device", literal: `"GX-1"`},
+		{name: "formatRev", literal: `"0000"`},
+	} {
+		if v, ok := root.Member(want.name); !ok || v.Literal != want.literal {
+			return fmt.Errorf("%s is not %s", want.name, want.literal)
 		}
 	}
 

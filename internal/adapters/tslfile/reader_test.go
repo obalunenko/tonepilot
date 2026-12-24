@@ -70,6 +70,22 @@ func TestParseErrors(t *testing.T) {
 	}
 }
 
+// TestParseErrorIsStable checks that a file with several problems is always
+// refused for the same reason.
+func TestParseErrorIsStable(t *testing.T) {
+	const doc = `{"name":"x","formatRev":"0001","device":"GX-100","data":[[],[]]}`
+
+	for range 20 {
+		_, err := Parse([]byte(doc))
+		if err == nil {
+			t.Fatal("Parse() succeeded, want error")
+		}
+		if want := "device is not"; !strings.Contains(err.Error(), want) {
+			t.Fatalf("Parse() error = %q, want substring %q", err, want)
+		}
+	}
+}
+
 func TestReadErrors(t *testing.T) {
 	large := filepath.Join(t.TempDir(), "large.tsl")
 	if err := os.WriteFile(large, nil, 0o600); err != nil {
