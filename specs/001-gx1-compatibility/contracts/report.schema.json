@@ -33,6 +33,10 @@
       "required": ["tonepilot"],
       "additionalProperties": { "type": "string" }
     },
+    "experimental": {
+      "description": "True if the created copy has not been confirmed by an import into Tone Studio.",
+      "type": "boolean"
+    },
     "differences": {
       "type": "array",
       "items": {
@@ -70,7 +74,9 @@
             "patch_out_of_range",
             "old_value_mismatch",
             "requested_change_missing",
-            "unexpected_difference"
+            "unexpected_difference",
+            "output_exists",
+            "write_failed"
           ]
         },
         "message": { "type": "string", "minLength": 1 },

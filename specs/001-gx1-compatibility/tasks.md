@@ -6,7 +6,7 @@
 
 ## Phase 1: Setup
 - [x] T001 Сверить CLAUDE.md, .gitignore и spec.md с конституцией и рабочим деревом (roadmap T001).
-- [x] T002 Записать версии, лицензии и проверенные команды в specs/001-gx1-compatibility/research.md. Выбрать способ вызова ToneSmith по условиям plan.md (roadmap T002).
+- [x] T002 Записать версии, лицензии и проверенные команды в specs/001-gx1-compatibility/research.md. Проверить ToneSmith как инструмент записи и источник адресов параметров (roadmap T002).
 - [x] T003 [P] Создать go.mod и cmd/tonepilot/main.go со справкой. Проверить task fmt:check, vet, test и test:race (roadmap T002, FR-006).
 
 ## Phase 2: Образцы и контракты
@@ -17,17 +17,17 @@
 
 ## Phase 3: US2 · Отказ при потере данных
 - [x] T008 [US2] Написать негативные тесты в internal/patch/validate_test.go, internal/patch/volatile_test.go, internal/adapters/tslfile/reader_test.go и cmd/tonepilot/diff_test.go: потеря неизвестного поля, изменение соседа, перестановка пресетов и блоков, лишняя правка, поле вне списка служебных, повреждённый и пустой файл, неизвестная schema_version. Проверить ненулевой код завершения и отсутствие значений посторонних полей в причине отказа (roadmap T004, R1, FR-003, FR-004, FR-006, SC-002).
-- [x] T009 [US2] Реализовать чтение без ToneSmith в internal/adapters/tslfile/reader.go (roadmap T004, FR-001, FR-003).
+- [x] T009 [US2] Реализовать чтение в internal/adapters/tslfile/reader.go (roadmap T004, FR-001, FR-003).
 - [x] T010 [US2] Реализовать проверку в internal/patch/validate.go и список служебных полей из research.md в internal/patch/volatile.go. По умолчанию исключений нет (roadmap T004, FR-003, FR-004).
 - [ ] T011 [US2] Добавить команду diff с флагами --request и --reexport в cmd/tonepilot/diff.go. Сверить её вывод на A/A2 и A/B с research.md (roadmap T004, FR-006).
 
 ## Phase 4: US1 · Правка копии
-- [ ] T012 [US1] Написать тесты в internal/patch/edit_test.go, internal/adapters/tonesmith/codec_test.go, internal/adapters/tslfile/publish_test.go и cmd/tonepilot/edit_test.go: одна правка на синтетике, контрольная сумма исходника до и после, исходник изменён во время работы, несовпавшее старое значение, неизвестный путь, индекс вне диапазона, занятый путь, прерванная запись, ненулевой код завершения при отказе (roadmap T004, FR-001, FR-002, FR-006, FR-007).
-- [ ] T013 [US1] Реализовать обёртку над @tonesmith/core 1.0.0 в internal/adapters/tonesmith/bridge/ с package-lock.json и сборку временной копии в internal/adapters/tonesmith/codec.go. Добавить node_modules/ в .gitignore. Проверить, что незнакомые поля обоих пресетов сохраняются (roadmap T004, FR-002).
-- [ ] T014 [US1] Реализовать публикацию без замены существующего пути в internal/adapters/tslfile/publish.go (roadmap T004, FR-007).
-- [ ] T015 [US1] Собрать сценарий в internal/patch/edit.go и команду edit в cmd/tonepilot/edit.go: контрольная сумма, правка, проверка из T010, публикация, отчёт по схеме (roadmap T004, FR-001, FR-006).
+- [ ] T012 [US1] Написать тесты в internal/adapters/tslfile/writer_test.go, internal/adapters/tslfile/publish_test.go и cmd/tonepilot/edit_test.go: одна правка на синтетике даёт байт в байт two-patches-edited.tsl, контрольная сумма исходника до и после, исходник изменён во время работы, несовпавшее старое значение, неизвестный параметр, индекс вне диапазона, незнакомые поля обоих пресетов сохранены, занятые пути копии и отчёта, прерванная запись, пометка экспериментальной копии, ненулевой код завершения при отказе (roadmap T004, R1, FR-001, FR-002, FR-004, FR-006, FR-007, FR-009, SC-001, SC-002).
+- [ ] T013 [US1] Реализовать замену одного значения в исходных байтах в internal/adapters/tslfile/writer.go. Место искать отдельным проходом, без дерева из reader.go. Остальные байты не перекодировать (roadmap T004, FR-002, FR-003).
+- [ ] T014 [US1] Реализовать публикацию через временный файл с проверкой до публикации и без замены существующего пути в internal/adapters/tslfile/publish.go (roadmap T004, FR-004, FR-007).
+- [ ] T015 [US1] Добавить команду edit с флагами --source, --request, --out и --report в cmd/tonepilot/edit.go: контрольная сумма, замена, повторное чтение, проверка из T010, отчёт по схеме, публикация, пометка экспериментальной копии (roadmap T004, FR-001, FR-002, FR-004, FR-006, FR-007, FR-009).
 - [ ] T016 [US1] Создать C из A и проверить A/C, A/A2 и A/B по шагу 4 quickstart.md. Записать результат уровня «реальная копия TSL» в docs/progress.md (roadmap T004, SC-001).
-- [ ] T017 [US1] Условная, пропускается при успешном T016. Если T002, T013 или T016 показали, что запись .tsl ненадёжна, выдавать отчёт manual_only с ручной настройкой из internal/patch/manual.go, тест в internal/patch/manual_test.go. Отметить AC-001 как FAIL или BLOCKED и перейти к 002 (roadmap T004, FR-008).
+- [ ] T017 [US1] Условная, пропускается при успешных T016 и T018. Если адрес параметра не подтвердился в A/B или Tone Studio не принимает копию, выдавать отчёт manual_only с ручной настройкой из internal/patch/manual.go, тест в internal/patch/manual_test.go. Отметить AC-001 как FAIL или BLOCKED и перейти к 002 (roadmap T004, FR-008).
 
 ## Phase 5: US3 · Обратный импорт
 - [ ] T018 [US3] Пользователь импортирует C и экспортирует D по шагу 5 quickstart.md. Проверить C/D командой diff --reexport. Записать AC-001 для уровня Tone Studio, для физического GX-1 указать NOT RUN с причиной (roadmap T005, FR-005, SC-003).
@@ -37,8 +37,9 @@
 
 ## Зависимости
 
-- T003 не требует экспорта и устройства. T002 не требует экспорта, кроме проверки сохранности неизвестных полей: она завершается в T013 и T016.
+- T003 не требует экспорта и устройства.
 - Структура .tsl описывается только по наблюдениям. Для T006–T010 и T012–T015 достаточно A и A2, они получены.
 - Образец B готовит пользователь. От B зависят завершение T004, сравнение A/B в T005, T011 и T016, а также подтверждение адреса параметра (FR-002).
-- Phase 4 начинается после T010. T018 требует успешного T016.
+- Phase 4 начинается после T010. T018 требует успешного T016, включая A/B: до этого адрес параметра не подтверждён (FR-002).
+- T017 выполняется после T016 или T018, если одна из них не пройдена.
 - Проверки из T019 обязательны и перед каждым промежуточным коммитом Go-кода.
