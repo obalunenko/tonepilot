@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "run_id": "EXAMPLEACCEPTED",
+  "command": "diff",
+  "status": "accepted",
+  "source": {
+    "sha256_before": "f80c09e772c0be8efb2aa25f057e408e1c87f523d0d6169d2b785b1af9bf147f",
+    "sha256_after": "f80c09e772c0be8efb2aa25f057e408e1c87f523d0d6169d2b785b1af9bf147f"
+  },
+  "result": {
+    "sha256": "e636f6431cfc5fbad74df6dd0dc8bd03b4a2b56924840edf006100f61a774b41"
+  },
+  "tools": {
+    "tonepilot": "(devel)"
+  },
+  "differences": [
+    {
+      "path": "/data/0/0/paramSet/MEMORY%AMP/3",
+      "kind": "changed",
+      "old": "32",
+      "new": "33",
+      "allowed_as": "requested"
+    }
+  ]
+}

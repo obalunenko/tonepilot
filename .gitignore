@@ -36,13 +36,14 @@ go.work.sum
 # TonePilot: local data, personal audio, presets and backups
 .local/
 runs/
-*.tsl
-*.TSL
+*.[tT][sS][lL]
+# Synthetic Livesets only, never personal exports
+!/testdata/liveset/*.tsl
 *.[wW][aA][vV]
-*.flac
-*.mp3
-*.aif*
-*.m4a
+*.[fF][lL][aA][cC]
+*.[mM][pP]3
+*.[aA][iI][fF]*
+*.[mM]4[aA]
 *.bak
 .env.*
 
@@ -50,3 +51,10 @@ runs/
 .DS_Store
 __pycache__/
 *.pyc
+
+# Local build output
+/tonepilot
+
+# Per-checkout tool state
+.specify/feature.json
+.claude/settings.local.json
