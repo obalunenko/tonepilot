@@ -34,7 +34,7 @@
       "additionalProperties": { "type": "string" }
     },
     "experimental": {
-      "description": "True if the created copy has not been confirmed by an import into Tone Studio.",
+      "description": "True if a copy was created and no import into Tone Studio has been confirmed for the changed parameter.",
       "type": "boolean"
     },
     "differences": {

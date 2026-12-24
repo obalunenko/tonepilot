@@ -88,7 +88,7 @@ func createCopy(opts editOptions, replace replaceFunc, r *report, reports report
 			if r.Reason != nil {
 				return errRejected
 			}
-			r.Experimental = true
+			r.Experimental = !request.ImportConfirmed()
 			return reports.save(*r)
 		})
 	}

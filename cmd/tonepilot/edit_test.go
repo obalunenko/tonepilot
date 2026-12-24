@@ -32,11 +32,13 @@ func TestEditCreatesCopy(t *testing.T) {
 		t.Error("source file changed")
 	}
 	checkOutput(t, "stdout", got.stdout, `/data/0/0/paramSet/MEMORY%AMP/3 changed "32" -> "33" (requested: amp.params.gain 50 -> 51)`)
-	checkOutput(t, "stdout", got.stdout, "experimental")
+	if strings.Contains(got.stdout, "experimental") {
+		t.Errorf("stdout = %q, want no experimental mark for a confirmed parameter", got.stdout)
+	}
 	checkOutput(t, "stderr", got.stderr, "")
 
 	r := got.report
-	if r.Command != "edit" || r.Status != statusAccepted || !r.Experimental || len(r.Differences) != 1 {
+	if r.Command != "edit" || r.Status != statusAccepted || r.Experimental || len(r.Differences) != 1 {
 		t.Errorf("report = %+v", r)
 	}
 	if r.Source.SHA256Before != sourceSHA256 || r.Source.SHA256After != sourceSHA256 || r.Result.SHA256 != editedSHA256 {
@@ -228,6 +230,18 @@ func TestReportSaveReplacesPrevious(t *testing.T) {
 	if r := decodeReport(t, path); r.Status != statusAccepted || r.Reason != nil {
 		t.Errorf("report = %+v, want the last saved one", r)
 	}
+}
+
+func TestPrintOutcomeMarksExperimentalCopy(t *testing.T) {
+	r := newReport("edit")
+	r.Experimental = true
+
+	var stdout, stderr bytes.Buffer
+	if code := printOutcome(&stdout, &stderr, r, nil); code != exitOK {
+		t.Errorf("exit code = %d, want %d", code, exitOK)
+	}
+	checkOutput(t, "stdout", stdout.String(), "experimental copy")
+	checkOutput(t, "stderr", stderr.String(), "")
 }
 
 func TestDescribeHidesPaths(t *testing.T) {

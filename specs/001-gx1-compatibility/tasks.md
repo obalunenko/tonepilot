@@ -34,6 +34,7 @@
 
 ## Phase 6: Завершение
 - [x] T019 Проверить изменения по go-code-quality-review, выполнить go fix ./... с просмотром diff, затем task fmt, vet, test и test:race. Обновить docs/progress.md.
+- [x] T020 По решению Олега после T018 снять пометку экспериментальной копии для amp.params.gain (FR-009): признак в internal/patch/parameter.go, тесты в internal/patch/parameter_test.go и cmd/tonepilot/edit_test.go, для остальных параметров пометка остаётся.
 
 ## Зависимости
 
