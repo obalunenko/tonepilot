@@ -82,6 +82,9 @@ func TestEditRejected(t *testing.T) {
 			got := runEdit(t, sourceFile, requestFor(t, sourceFile, tt.change))
 
 			assertNoCopy(t, got, tt.wantReason)
+			if tt.wantReason != patch.InvalidRequest && got.report.Source.SHA256After != sourceSHA256 {
+				t.Errorf("source checksum after the run = %q, want %s", got.report.Source.SHA256After, sourceSHA256)
+			}
 		})
 	}
 
@@ -197,7 +200,7 @@ func TestCreateCopyRejectsFaultyWriter(t *testing.T) {
 			}
 
 			r := newReport("edit")
-			createCopy(opts, faulty, &r, reports)
+			createCopy(opts, faulty, unconfirmed, &r, reports)
 
 			if r.Reason == nil || r.Reason.Code != tt.wantReason {
 				t.Errorf("reason = %+v, want %s", r.Reason, tt.wantReason)
@@ -206,6 +209,44 @@ func TestCreateCopyRejectsFaultyWriter(t *testing.T) {
 				t.Errorf("status = %s, experimental = %t, want a rejected report", r.Status, r.Experimental)
 			}
 			assertAbsent(t, opts.out)
+		})
+	}
+}
+
+func TestCreateCopyMarksUnconfirmedImport(t *testing.T) {
+	tests := []struct {
+		name             string
+		occupied         bool
+		wantStatus       string
+		wantExperimental bool
+	}{
+		{name: "published copy", wantStatus: statusAccepted, wantExperimental: true},
+		{name: "refused publication", occupied: true, wantStatus: statusRejected},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			dir := t.TempDir()
+			opts := editOptions{source: sourceFile, request: requestFile, out: filepath.Join(dir, "C.tsl")}
+			if tt.occupied {
+				writeFile(t, opts.out, []byte("keep"))
+			}
+			reportPath := filepath.Join(dir, "report.json")
+			reports, err := createReport(reportPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(func() { reports.Close() })
+
+			r := newReport("edit")
+			createCopy(opts, tslfile.Replace, unconfirmed, &r, reports)
+
+			if r.Status != tt.wantStatus || r.Experimental != tt.wantExperimental {
+				t.Errorf("status = %s, experimental = %t, want %s, %t", r.Status, r.Experimental, tt.wantStatus, tt.wantExperimental)
+			}
+			if saved := decodeReport(t, reportPath); !saved.Experimental {
+				t.Error("the report saved before the publication has no experimental mark")
+			}
 		})
 	}
 }
@@ -310,8 +351,12 @@ func TestEditPublishFailure(t *testing.T) {
 	if strings.Contains(stderr.String(), dir) {
 		t.Errorf("stderr = %q contains a local path", stderr.String())
 	}
-	if r := decodeReport(t, report); r.Status != statusRejected || r.Reason == nil || r.Reason.Code != patch.WriteFailed {
+	r := decodeReport(t, report)
+	if r.Status != statusRejected || r.Reason == nil || r.Reason.Code != patch.WriteFailed {
 		t.Errorf("report = %+v, want rejected with %s", r, patch.WriteFailed)
+	}
+	if r.Source.SHA256After != sourceSHA256 {
+		t.Errorf("source checksum after the run = %q, want %s", r.Source.SHA256After, sourceSHA256)
 	}
 }
 
@@ -341,6 +386,10 @@ func runEdit(t *testing.T, source, request string) editRun {
 
 	return editRun{code: code, stdout: stdout.String(), stderr: stderr.String(), out: out, report: decodeReport(t, reportPath)}
 }
+
+// unconfirmed stands for a parameter whose import has not been confirmed. The
+// catalog has no such parameter yet.
+func unconfirmed(patch.Request) bool { return false }
 
 func assertNoCopy(t *testing.T, got editRun, reason patch.RejectionCode) {
 	t.Helper()

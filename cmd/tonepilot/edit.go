@@ -42,7 +42,7 @@ func edit(args []string, stdout, stderr io.Writer) int {
 	defer reports.Close()
 
 	r := newReport("edit")
-	request := createCopy(opts, tslfile.Replace, &r, reports)
+	request := createCopy(opts, tslfile.Replace, patch.Request.ImportConfirmed, &r, reports)
 	// The report of an accepted copy was saved before the copy was published.
 	if r.Reason != nil {
 		if err := reports.save(r); err != nil {
@@ -54,8 +54,9 @@ func edit(args []string, stdout, stderr io.Writer) int {
 }
 
 // createCopy publishes the copy or fills the report with the reason of the
-// refusal. It returns the request, if there is a valid one.
-func createCopy(opts editOptions, replace replaceFunc, r *report, reports reportFile) *patch.Request {
+// refusal. The copy is experimental unless importConfirmed accepts the request.
+// createCopy returns the request, if there is a valid one.
+func createCopy(opts editOptions, replace replaceFunc, importConfirmed func(patch.Request) bool, r *report, reports reportFile) *patch.Request {
 	request, err := readRequest(opts.request)
 	if err != nil {
 		r.reject(patch.Rejection{Code: patch.InvalidRequest, Message: describe(err)})
@@ -88,7 +89,7 @@ func createCopy(opts editOptions, replace replaceFunc, r *report, reports report
 			if r.Reason != nil {
 				return errRejected
 			}
-			r.Experimental = !request.ImportConfirmed()
+			r.Experimental = !importConfirmed(request)
 			return reports.save(*r)
 		})
 	}
@@ -98,6 +99,7 @@ func createCopy(opts editOptions, replace replaceFunc, r *report, reports report
 		r.reject(patch.Rejection{Code: patch.OutputExists, Message: "the destination exists and is not replaced"})
 	default:
 		r.reject(patch.Rejection{Code: patch.WriteFailed, Message: describe(err)})
+		recheckSource(opts.source, r) // the failure may precede the check of the copy
 	}
 	return &request
 }
