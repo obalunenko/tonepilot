@@ -32,3 +32,21 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# TonePilot: local data, personal audio, presets and backups
+.local/
+runs/
+*.tsl
+*.TSL
+*.[wW][aA][vV]
+*.flac
+*.mp3
+*.aif*
+*.m4a
+*.bak
+.env.*
+
+# OS and Python artifacts
+.DS_Store
+__pycache__/
+*.pyc
