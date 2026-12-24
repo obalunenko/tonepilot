@@ -6,7 +6,7 @@
 
 ## Phase 1: Setup
 - [x] T001 Сверить CLAUDE.md, .gitignore и spec.md с конституцией и рабочим деревом (roadmap T001).
-- [ ] T002 Записать версии, лицензии и проверенные команды в specs/001-gx1-compatibility/research.md. Выбрать способ вызова ToneSmith по условиям plan.md (roadmap T002).
+- [x] T002 Записать версии, лицензии и проверенные команды в specs/001-gx1-compatibility/research.md. Выбрать способ вызова ToneSmith по условиям plan.md (roadmap T002).
 - [ ] T003 [P] Создать go.mod и cmd/tonepilot/main.go со справкой. Проверить task fmt:check, vet, test и test:race (roadmap T002, FR-006).
 
 ## Phase 2: Образцы и контракты
@@ -23,7 +23,7 @@
 
 ## Phase 4: US1 · Правка копии
 - [ ] T012 [US1] Написать тесты в internal/patch/edit_test.go, internal/adapters/tonesmith/codec_test.go, internal/adapters/tslfile/publish_test.go и cmd/tonepilot/edit_test.go: одна правка на синтетике, контрольная сумма исходника до и после, исходник изменён во время работы, несовпавшее старое значение, неизвестный путь, индекс вне диапазона, занятый путь, прерванная запись, ненулевой код завершения при отказе (roadmap T004, FR-001, FR-002, FR-006, FR-007).
-- [ ] T013 [US1] Реализовать запись во временную копию в internal/adapters/tonesmith/codec.go (roadmap T004, FR-002).
+- [ ] T013 [US1] Реализовать обёртку над @tonesmith/core 1.0.0 в internal/adapters/tonesmith/bridge/ с package-lock.json и сборку временной копии в internal/adapters/tonesmith/codec.go. Добавить node_modules/ в .gitignore. Проверить, что незнакомые поля обоих пресетов сохраняются (roadmap T004, FR-002).
 - [ ] T014 [US1] Реализовать публикацию без замены существующего пути в internal/adapters/tslfile/publish.go (roadmap T004, FR-007).
 - [ ] T015 [US1] Собрать сценарий в internal/patch/edit.go и команду edit в cmd/tonepilot/edit.go: контрольная сумма, правка, проверка из T010, публикация, отчёт по схеме (roadmap T004, FR-001, FR-006).
 - [ ] T016 [US1] Создать C из A и проверить A/C, A/A2 и A/B по шагу 4 quickstart.md. Записать результат уровня «реальная копия TSL» в docs/progress.md (roadmap T004, SC-001).
