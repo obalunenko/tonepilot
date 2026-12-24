@@ -1,0 +1,34 @@
+{
+  "integration": "speckit",
+  "version": "1.5.0",
+  "installed_at": "2026-12-24T21:51:44.450225+00:00",
+  "files": {
+    ".specify/scripts/bash/common.sh": "85bbedf42634777892018cbd21ff40e1c3041692dec129a47cc684414bb35654",
+    ".specify/scripts/bash/setup-plan.sh": "e70b9a9d61657adcef5a531d0909921079c581236b3e7f2b4b63d44b62d8b4ce",
+    ".specify/scripts/bash/setup-tasks.sh": "4a33dd1e6c32ddc7d570f4b538572c54069192573eed0ec654d9fb826e31a4fe",
+    ".specify/scripts/bash/check-prerequisites.sh": "e127735bbc5ac42181e2a3c773a2d639979f865f18e74a1a977cdf53392a0a7d",
+    ".specify/scripts/bash/resolve-template.sh": "829e227096abc8bf0889889ec9f792f503ca5d395b7836a8a7eb739ee75214e7",
+    ".specify/scripts/bash/create-new-feature.sh": "1a06ff6b3124a2b3ecbd15230d830b11802fe0192413fc267d6751c92456a39d",
+    ".specify/scripts/bash/markdown_sections.py": "b41b20010768e571ac007ecf6674be1df03f859a01e115ef8860dcf6932a4703",
+    ".specify/templates/constitution-template.md": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3",
+    ".specify/templates/checklist-template.md": "856532b3cb66171c662cc16f16b31a5856e4655a8666aad1e545bbfc7f603ca1",
+    ".specify/templates/tasks-template.md": "2f3fbd9c5265c0cbddf1c91f22afdaa3c9d8c0a494010b1e279944198d3eeca3",
+    ".specify/templates/spec-template.md": "25fb651ccb735d948afce1fd67088a5dd9a8730528a670ec3be476dc0565cb2e",
+    ".specify/templates/plan-template.md": "780a296ece69e501f83fd849406a6b19a4a56c0d3a94c06303facba7d2d56871",
+    ".specify/.gitignore": "0a61c5378b0bb2e0f85babff99c8b166f2170a2c12378cd17d929aa19296ec88"
+  },
+  "recovered_files": [
+    ".specify/scripts/bash/check-prerequisites.sh",
+    ".specify/scripts/bash/common.sh",
+    ".specify/scripts/bash/create-new-feature.sh",
+    ".specify/scripts/bash/markdown_sections.py",
+    ".specify/scripts/bash/resolve-template.sh",
+    ".specify/scripts/bash/setup-plan.sh",
+    ".specify/scripts/bash/setup-tasks.sh",
+    ".specify/templates/checklist-template.md",
+    ".specify/templates/constitution-template.md",
+    ".specify/templates/plan-template.md",
+    ".specify/templates/spec-template.md",
+    ".specify/templates/tasks-template.md"
+  ]
+}
