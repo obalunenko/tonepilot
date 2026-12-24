@@ -254,3 +254,11 @@ SHA-256 копии C: 317c02391005a5999b046d589cf678367621e5062234b506f763aaf90a
 | Отчёт против JSON Schema | PASS |
 
 **Следующая задача** — установка расширений Spec Kit в отдельной ветке, затем новая спецификация для roadmap T006.
+
+## 25 декабря 2026 · CI
+
+Ветка 001-gx1-compatibility, исходная ревизия 43a3294. T-ID и AC-ID нет. По просьбе Олега в PR #1 добавлен CI.
+
+**Изменения.** .github/workflows/ci.yml запускает `task ci:quality` для каждого PR и для push в develop и master. Схема взята из fallout-terminal: Task 3.54.0 закреплён в tools/task/go.mod, версия Go берётся из go.mod. Доступ у CI только на чтение.
+
+**Состав ci:quality.** fmt:check, fix:check, mod:check, vet, test, test:race, speckit:update:test. Локально все проходят. На намеренно испорченном коде fmt:check, fix:check, mod:check, vet и test:race падают, как и должны.

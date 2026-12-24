@@ -49,3 +49,17 @@ tasks:
     cmds: ['go test ./...']
   test:race:
     cmds: ['go test -race ./...']
+  fix:check:
+    cmds: ['go fix -diff ./...']
+  mod:check:
+    cmds: ['go mod tidy -diff']
+  ci:quality:
+    desc: Run every check that a pull request must pass.
+    cmds:
+      - task: fmt:check
+      - task: fix:check
+      - task: mod:check
+      - task: vet
+      - task: test
+      - task: test:race
+      - task: speckit:update:test
