@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -140,6 +141,27 @@ func TestDiffRejected(t *testing.T) {
 				t.Error("console output or reason contains a local path")
 			}
 		})
+	}
+}
+
+// TestDiffLimitsConsole checks that a long list is cut on the console only.
+func TestDiffLimitsConsole(t *testing.T) {
+	candidate := filepath.Join(t.TempDir(), "C.tsl")
+	writeFile(t, candidate, bytes.ReplaceAll(readFile(t, sourceFile), []byte(`"00"`), []byte(`"7F"`)))
+
+	got := runDiff(t, "--base", sourceFile, "--candidate", candidate)
+
+	total := len(got.report.Differences)
+	if total <= maxPrinted {
+		t.Fatalf("report holds %d differences, want more than %d", total, maxPrinted)
+	}
+	lines := strings.Split(strings.TrimSpace(got.stdout), "\n")
+	if len(lines) != maxPrinted+1 {
+		t.Errorf("stdout has %d lines, want %d differences and a summary", len(lines), maxPrinted)
+	}
+	checkOutput(t, "stdout", got.stdout, fmt.Sprintf("%d more in the report", total-maxPrinted))
+	if got.report.Reason == nil || got.report.Reason.Path != got.report.Differences[0].Path {
+		t.Errorf("reason = %+v, want the first difference", got.report.Reason)
 	}
 }
 
